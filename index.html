@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HAPPY BIRTHDAY // BLACK OPS</title>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@700;900&family=Share+Tech+Mono&display=swap');
+
+        :root {
+            --kiss-cyan: #40ffd0;
+            --kiss-glow: rgba(64, 255, 208, 0.4);
+            --bg-black: #050a08;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-black);
+            color: var(--kiss-cyan);
+            font-family: 'Share Tech Mono', monospace;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        /* Clean Card Frame */
+        .card {
+            width: 100%;
+            max-width: 420px;
+            background: rgba(5, 15, 10, 0.9);
+            border: 2px solid var(--kiss-cyan);
+            box-shadow: 0 0 20px var(--kiss-glow);
+            padding: 35px 25px;
+            text-align: center;
+        }
+
+        /* Japanese Title */
+        .jp-title {
+            font-family: 'Noto Sans JP', sans-serif;
+            font-size: 1.6rem;
+            font-weight: 900;
+            letter-spacing: 2px;
+            text-shadow: 0 0 10px var(--kiss-cyan);
+            margin-bottom: 5px;
+        }
+
+        .sub-title {
+            font-size: 0.8rem;
+            opacity: 0.8;
+            margin-bottom: 20px;
+        }
+
+        /* Oxcy Mascot Graphic */
+        .oxcy-svg {
+            width: 130px;
+            height: 110px;
+            margin: 0 auto 10px;
+            filter: drop-shadow(0 0 10px var(--kiss-cyan));
+        }
+
+        .jp-kissland {
+            font-family: 'Noto Sans JP', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 900;
+            letter-spacing: 2px;
+            margin-bottom: 25px;
+        }
+
+        /* Friend's Name Display */
+        .friend-name {
+            font-size: 2rem;
+            font-weight: bold;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            border-top: 1px solid var(--kiss-cyan);
+            border-bottom: 1px solid var(--kiss-cyan);
+            padding: 10px 0;
+            margin-bottom: 20px;
+            text-shadow: 0 0 10px var(--kiss-cyan);
+        }
+
+        /* Birthday Note */
+        .note {
+            font-size: 0.9rem;
+            line-height: 1.5;
+            color: #d0fff0;
+            margin-bottom: 25px;
+        }
+
+        /* Play Button */
+        .play-btn {
+            background: transparent;
+            border: 1px solid var(--kiss-cyan);
+            color: var(--kiss-cyan);
+            padding: 12px 20px;
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            cursor: pointer;
+            width: 100%;
+            transition: all 0.2s ease;
+        }
+
+        .play-btn:hover {
+            background: var(--kiss-cyan);
+            color: var(--bg-black);
+            box-shadow: 0 0 15px var(--kiss-cyan);
+        }
+
+        /* Completely Hidden YouTube Audio Player */
+        .hidden-player {
+            position: absolute;
+            width: 0;
+            height: 0;
+            border: 0;
+            opacity: 0;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <div class="jp-title">ハッピーバースデー</div>
+        <div class="sub-title">(Happy Birthday)</div>
+
+        <svg class="oxcy-svg" viewBox="0 0 200 160" xmlns="http://www.w3.org/2000/svg">
+            <path d="M 25 55 C 10 20, 60 10, 65 40 Z" fill="#40ffd0" stroke="#050a08" stroke-width="4"/>
+            <path d="M 175 55 C 190 20, 140 10, 135 40 Z" fill="#40ffd0" stroke="#050a08" stroke-width="4"/>
+            <ellipse cx="100" cy="80" rx="75" ry="55" fill="#40ffd0" stroke="#050a08" stroke-width="5"/>
+            <ellipse cx="100" cy="95" rx="42" ry="32" fill="#ffffff" stroke="#050a08" stroke-width="4"/>
+            <ellipse cx="80" cy="52" rx="5" ry="8" fill="#ffffff"/>
+            <ellipse cx="120" cy="52" rx="5" ry="8" fill="#ffffff"/>
+            <circle cx="78" cy="68" r="5" fill="#050a08"/>
+            <circle cx="122" cy="68" r="5" fill="#050a08"/>
+            <ellipse cx="100" cy="85" rx="5" ry="3.5" fill="#050a08"/>
+            <path d="M 100 88 L 100 96 M 93 96 Q 100 104 107 96" stroke="#050a08" stroke-width="3" fill="none" stroke-linecap="round"/>
+            <path d="M 30 70 L 52 72 M 28 82 L 50 82 M 30 94 L 52 92" stroke="#050a08" stroke-width="3.5" stroke-linecap="round"/>
+            <path d="M 170 70 L 148 72 M 172 82 L 150 82 M 170 94 L 148 92" stroke="#050a08" stroke-width="3.5" stroke-linecap="round"/>
+        </svg>
+
+        <div class="jp-kissland">キッスランド</div>
+
+        <div class="friend-name">
+            Black Ops
+        </div>
+
+        <div class="note">
+            HBD brooo! 🎉 Another year, another level unlocked 😂 Stay blessed, keep winning, keep being you, and enjoy your day like a king! More life, more vibes, more memories ahead! 🥳🔥
+        </div>
+
+        <button class="play-btn" onclick="toggleAudio()">[ PLAY ]</button>
+        <iframe id="yt-audio" class="hidden-player" src="https://www.youtube.com/embed/jx96Twg-Aew?enablejsapi=1" allow="autoplay"></iframe>
+    </div>
+
+    <script>
+        // Confetti burst automatically on page load
+        window.addEventListener('DOMContentLoaded', () => {
+            const count = 200;
+            const defaults = { origin: { y: 0.7 } };
+
+            function fire(particleRatio, opts) {
+                confetti(Object.assign({}, defaults, opts, {
+                    particleCount: Math.floor(count * particleRatio)
+                }));
+            }
+
+            fire(0.25, { spread: 26, startVelocity: 55, colors: ['#40ffd0', '#ffffff', '#00ff66'] });
+            fire(0.2, { spread: 60, colors: ['#40ffd0', '#ffffff', '#00ff66'] });
+            fire(0.35, { spread: 100, decay: 0.91, scalar: 0.8 });
+            fire(0.1, { spread: 120, startVelocity: 25, decay: 0.92, colors: ['#40ffd0', '#ffffff'] });
+            fire(0.1, { spread: 120, startVelocity: 45 });
+        });
+
+        // Toggle YouTube Audio Player
+        let isPlaying = false;
+        function toggleAudio() {
+            const iframe = document.getElementById('yt-audio');
+            const btn = document.querySelector('.play-btn');
+
+            if (!isPlaying) {
+                iframe.contentWindow.postMessage('{"event":"command","func":"playVideo","args":""}', '*');
+                btn.innerText = "[ PAUSE ]";
+                btn.style.background = "#40ffd0";
+                btn.style.color = "#050a08";
+                isPlaying = true;
+            } else {
+                iframe.contentWindow.postMessage('{"event":"command","func":"pauseVideo","args":""}', '*');
+                btn.innerText = "[ PLAY ]";
+                btn.style.background = "transparent";
+                btn.style.color = "#40ffd0";
+                isPlaying = false;
+            }
+        }
+    </script>
+</body>
+</html>
